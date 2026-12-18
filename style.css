@@ -1,0 +1,613 @@
+/* =========================================
+   Portfolio xenoverse - foglio di stile
+   Colori presi dall'avatar: viola notte, magenta, ciano, arancio
+   ========================================= */
+
+:root {
+  --plum: #1D1633;       /* sfondo */
+  --plum-2: #2A2147;     /* superfici */
+  --plum-3: #3A2F5E;     /* bordi */
+  --lilac: #EFEAFF;      /* testo */
+  --haze: #A89FC8;       /* testo secondario */
+  --magenta: #FF4FA3;
+  --cyan: #3FD3E8;
+  --orange: #FF9447;
+  --online: #23A55A;     /* verde "online" di Discord */
+
+  --font: "Bricolage Grotesque", system-ui, sans-serif;
+  --max: 1120px;
+  --pad: clamp(1.25rem, 4vw, 2.5rem);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--plum);
+  color: var(--lilac);
+  font-family: var(--font);
+  font-size: 1.0625rem;
+  line-height: 1.55;
+}
+
+h1, h2, h3 {
+  margin: 0;
+  line-height: 1.05;
+}
+
+p {
+  margin: 0 0 1rem;
+}
+
+a {
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 3px solid var(--cyan);
+  outline-offset: 3px;
+}
+
+.skip-link {
+  position: absolute;
+  left: -999px;
+  top: 0.5rem;
+  background: var(--cyan);
+  color: var(--plum);
+  padding: 0.5rem 1rem;
+  z-index: 10;
+}
+
+.skip-link:focus {
+  left: 0.5rem;
+}
+
+/* ---------- Header ---------- */
+
+.top {
+  max-width: var(--max);
+  margin: 0 auto;
+  padding: 1.25rem var(--pad);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+}
+
+.top-name {
+  font-weight: 800;
+  font-size: 1.15rem;
+  text-decoration: none;
+}
+
+.top-nav {
+  display: flex;
+  gap: 1.5rem;
+}
+
+.top-nav a {
+  text-decoration: none;
+  color: var(--haze);
+}
+
+.top-nav a:hover {
+  color: var(--lilac);
+}
+
+/* ---------- Bottone ---------- */
+
+.button {
+  display: inline-block;
+  background: var(--lilac);
+  color: var(--plum);
+  font-weight: 700;
+  text-decoration: none;
+  padding: 0.9rem 1.5rem;
+  border-radius: 999px;
+  transition: background-color 0.15s;
+}
+
+.button:hover {
+  background: var(--cyan);
+}
+
+/* ---------- Hero: profilo stile Discord ---------- */
+
+.hero {
+  max-width: var(--max);
+  margin: 0 auto;
+  padding: clamp(2rem, 6vw, 4.5rem) var(--pad) clamp(4rem, 9vw, 6rem);
+  display: grid;
+  grid-template-columns: minmax(300px, 400px) 1fr;
+  gap: clamp(2rem, 6vw, 5rem);
+  align-items: center;
+}
+
+.profile {
+  background: #120D22;
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 0 0 1px var(--plum-3);
+}
+
+/* Banner con i colori "a schizzi" dell'avatar */
+.profile-banner {
+  height: 120px;
+  background:
+    radial-gradient(circle at 18% 40%, var(--cyan) 0 18%, transparent 19%),
+    radial-gradient(circle at 75% 30%, var(--magenta) 0 22%, transparent 23%),
+    radial-gradient(circle at 92% 80%, var(--orange) 0 14%, transparent 15%),
+    radial-gradient(circle at 45% 90%, #7B5CFF 0 16%, transparent 17%),
+    #3B2A6B;
+  filter: saturate(1.1);
+}
+
+.profile-avatar {
+  position: relative;
+  width: 104px;
+  height: 104px;
+  margin: -52px 0 0 18px;
+  border-radius: 50%;
+  border: 7px solid #120D22;
+  background: linear-gradient(135deg, var(--cyan), #7B5CFF 50%, var(--magenta));
+  display: grid;
+  place-items: center;
+  font-weight: 800;
+  font-size: 2.6rem;
+  color: #120D22;
+}
+
+.profile-avatar img {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.profile-status {
+  position: absolute;
+  right: -4px;
+  bottom: -4px;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: var(--online);
+  border: 6px solid #120D22;
+}
+
+.profile-body {
+  padding: 0.75rem 1.25rem 1.5rem;
+}
+
+.profile-name {
+  font-size: 1.6rem;
+  font-weight: 800;
+}
+
+.profile-user {
+  color: var(--haze);
+  margin: 0.2rem 0 1rem;
+}
+
+/* La "nuvoletta" di stato, come su Discord */
+.profile-bubble {
+  display: inline-block;
+  background: var(--plum-2);
+  border: 1px solid var(--plum-3);
+  border-radius: 14px;
+  padding: 0.45rem 0.9rem;
+  font-size: 0.95rem;
+  margin-bottom: 1.25rem;
+}
+
+.profile-bubble::before {
+  content: "";
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--online);
+  margin-right: 0.5rem;
+}
+
+.profile-block {
+  background: var(--plum-2);
+  border-radius: 8px;
+  padding: 0.9rem 1rem;
+  margin-top: 0.75rem;
+}
+
+.profile-block h2 {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--haze);
+  margin-bottom: 0.4rem;
+}
+
+.profile-block p {
+  margin: 0;
+  font-size: 0.95rem;
+}
+
+.chips {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.chips li {
+  font-size: 0.85rem;
+  padding: 0.2rem 0.65rem;
+  border-radius: 6px;
+  background: var(--plum-3);
+}
+
+.hero-big {
+  font-size: clamp(2.2rem, 5vw, 3.9rem);
+  font-weight: 800;
+  line-height: 1.02;
+  letter-spacing: -0.02em;
+  font-variation-settings: "opsz" 96;
+  margin-bottom: 2rem;
+}
+
+/* ---------- Sezioni ---------- */
+
+.section {
+  max-width: var(--max);
+  margin: 0 auto;
+  padding: clamp(3.5rem, 8vw, 5.5rem) var(--pad);
+  border-top: 1px solid var(--plum-3);
+}
+
+.section-title {
+  font-size: clamp(1.9rem, 4vw, 2.8rem);
+  font-weight: 800;
+  margin-bottom: 2.5rem;
+}
+
+/* Progetti */
+.project {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: clamp(1.5rem, 4vw, 3rem);
+  align-items: center;
+  margin-bottom: 3.5rem;
+}
+
+.project:last-child {
+  margin-bottom: 0;
+}
+
+.project-info h3 {
+  font-size: 1.8rem;
+  font-weight: 800;
+  margin-bottom: 0.75rem;
+}
+
+.project-info p {
+  color: var(--haze);
+  max-width: 32rem;
+}
+
+.project-info .project-tech {
+  font-size: 0.9rem;
+  color: var(--cyan);
+}
+
+.project-links {
+  display: flex;
+  gap: 1.25rem;
+  flex-wrap: wrap;
+}
+
+.project-links a {
+  font-weight: 700;
+  text-decoration-color: var(--magenta);
+  text-underline-offset: 4px;
+  text-decoration-thickness: 2px;
+}
+
+.project-links a:hover {
+  color: var(--magenta);
+}
+
+/* Anteprime disegnate in CSS: piccole "miniature" dei siti */
+.project-preview {
+  display: block;
+  position: relative;
+  aspect-ratio: 16 / 10;
+  border-radius: 10px;
+  overflow: hidden;
+  text-decoration: none;
+  box-shadow: 0 0 0 1px var(--plum-3);
+}
+
+.pv-title {
+  position: absolute;
+  left: 8%;
+  top: 22%;
+  font-weight: 800;
+  font-size: clamp(1.1rem, 2.4vw, 1.7rem);
+  line-height: 1.05;
+}
+
+.preview-dli {
+  background:
+    radial-gradient(circle at 78% 45%, rgba(143, 107, 255, 0.45), transparent 30%),
+    #121735;
+  color: #E9E7F2;
+}
+
+.preview-dli .pv-bar {
+  position: absolute;
+  left: 8%;
+  right: 8%;
+  bottom: 12%;
+  height: 4px;
+  background: linear-gradient(90deg, #6F7499 0 50%, #F2A33A 50% 62%, #8F6BFF 62%);
+}
+
+.preview-dli .pv-btn {
+  position: absolute;
+  left: 8%;
+  top: 58%;
+  width: 26%;
+  height: 10%;
+  background: #8F6BFF;
+}
+
+.preview-forge {
+  background: #E7ECE8;
+  color: #142821;
+}
+
+.preview-forge .pv-title {
+  right: 50%;
+}
+
+.pv-rack {
+  position: absolute;
+  right: 7%;
+  top: 18%;
+  width: 38%;
+  padding: 4%;
+  background: #142821;
+  border-radius: 4px;
+  display: grid;
+  gap: 8px;
+}
+
+.pv-rack i {
+  height: 18px;
+  background: #22362F;
+  border-left: 8px solid #3DDC84;
+}
+
+.pv-rack i:nth-child(2) {
+  border-left-color: #FF9F1C;
+}
+
+.preview-self {
+  background: #120D22;
+}
+
+.pv-avatar {
+  position: absolute;
+  left: 10%;
+  top: 22%;
+  width: 22%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--cyan), #7B5CFF 50%, var(--magenta));
+}
+
+.pv-line {
+  position: absolute;
+  left: 38%;
+  top: 30%;
+  width: 45%;
+  height: 12%;
+  border-radius: 4px;
+  background: var(--plum-3);
+}
+
+.pv-line.short {
+  top: 48%;
+  width: 28%;
+}
+
+/* Servizi */
+.services {
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 2.5rem 3rem;
+}
+
+.services dt {
+  font-weight: 800;
+  font-size: 1.3rem;
+  margin-bottom: 0.4rem;
+}
+
+.services dd {
+  margin: 0;
+  color: var(--haze);
+  max-width: 30rem;
+}
+
+/* Passaggi numerati */
+.steps {
+  list-style: none;
+  counter-reset: step;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.5rem;
+}
+
+.steps li {
+  counter-increment: step;
+  border-top: 3px solid var(--plum-3);
+  padding-top: 1rem;
+}
+
+.steps li::before {
+  content: counter(step);
+  display: block;
+  font-weight: 800;
+  font-size: 2.4rem;
+  line-height: 1;
+  margin-bottom: 0.75rem;
+  color: var(--orange);
+}
+
+.steps h3 {
+  font-size: 1.15rem;
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+}
+
+.steps p {
+  color: var(--haze);
+  margin: 0;
+  font-size: 0.95rem;
+}
+
+/* Contatti */
+.contact {
+  text-align: center;
+  padding: clamp(4rem, 10vw, 7rem) var(--pad);
+  background:
+    radial-gradient(circle at 20% 100%, rgba(63, 211, 232, 0.18), transparent 40%),
+    radial-gradient(circle at 85% 0%, rgba(255, 79, 163, 0.18), transparent 40%),
+    #120D22;
+}
+
+.contact h2 {
+  font-size: clamp(2.4rem, 6vw, 4rem);
+  font-weight: 800;
+  margin-bottom: 0.75rem;
+}
+
+.contact > p {
+  color: var(--haze);
+  margin-bottom: 2rem;
+}
+
+.discord-box {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem 1rem;
+  background: var(--plum-2);
+  border: 1px solid var(--plum-3);
+  border-radius: 999px;
+  padding: 0.6rem 0.6rem 0.6rem 1.5rem;
+}
+
+.discord-label {
+  color: var(--haze);
+  font-size: 0.9rem;
+}
+
+.discord-user {
+  font-weight: 800;
+  font-size: 1.2rem;
+}
+
+.copy {
+  font: inherit;
+  font-weight: 700;
+  border: none;
+  cursor: pointer;
+  background: #5865F2; /* blu Discord */
+  color: #fff;
+  padding: 0.6rem 1.2rem;
+  border-radius: 999px;
+}
+
+.copy:hover {
+  background: #4752C4;
+}
+
+.copy-msg {
+  min-height: 1.5rem;
+  margin-top: 1rem;
+  color: var(--cyan);
+  font-size: 0.95rem;
+}
+
+/* Footer */
+.footer {
+  max-width: var(--max);
+  margin: 0 auto;
+  padding: 1.5rem var(--pad);
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  color: var(--haze);
+  font-size: 0.9rem;
+}
+
+.footer p {
+  margin: 0;
+}
+
+/* ---------- Mobile ---------- */
+
+@media (max-width: 860px) {
+  .hero,
+  .project {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-side {
+    order: -1;
+  }
+
+  .steps {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 560px) {
+  .services,
+  .steps {
+    grid-template-columns: 1fr;
+  }
+
+  .top-nav {
+    gap: 1rem;
+  }
+
+  .discord-box {
+    border-radius: 14px;
+    padding: 1rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .button {
+    transition: none;
+  }
+}
